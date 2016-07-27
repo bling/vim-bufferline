@@ -128,3 +128,24 @@ function! bufferline#init_echo()
 
   autocmd CursorHold * call s:echo()
 endfunction
+
+function! bufferline#refresh_status()
+  if g:bufferline_solo_highlight
+    if g:bufferline_status_info.count == 1
+      exec printf('highlight! link %s %s', g:bufferline_active_highlight, g:bufferline_inactive_highlight)
+    else
+      exec printf('highlight! link %s NONE', g:bufferline_active_highlight)
+    endif
+  endif
+  call bufferline#get_echo_string()
+  return ''
+endfunction
+function! bufferline#get_status_string()
+  return
+        \ '%#'.g:bufferline_inactive_highlight.'#'
+        \.'%{g:bufferline_status_info.before}'
+        \.'%#'.g:bufferline_active_highlight.'#'
+        \.' %{g:bufferline_status_info.current} '
+        \.'%#'.g:bufferline_inactive_highlight.'#'
+        \.'%{g:bufferline_status_info.after}'
+endfunction
