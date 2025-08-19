@@ -9,7 +9,7 @@ function! s:generate_names()
   let i = 1
   let last_buffer = bufnr('$')
   let current_buffer = bufnr('%')
-  while i <= last_buffer
+  for i in g:Bufferline_get_buffers_list()
     if bufexists(i) && buflisted(i)
       let modified = ' '
       if getbufvar(i, '&mod')
@@ -46,8 +46,7 @@ function! s:generate_names()
         call add(names, [i, name])
       endif
     endif
-    let i += 1
-  endwhile
+  endfor
 
   if len(names) > 1
     if g:bufferline_rotate == 1
